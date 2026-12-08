@@ -1,29 +1,44 @@
-### IntelliJ IDEA ###
+# --- Build output ---
+target/
+build/
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
+bin/
+*.class
+*.jar
+*.war
 
-### Eclipse ###
-.apt_generated
+# --- Maven wrapper / Gradle caches ---
+.gradle/
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+settings/
+.project
 .classpath
 .factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+*.launch
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
-.vscode/
-
-### Mac OS ###
+# --- OS ---
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs and test data ---
+logs/
+*.log
+!src/test/resources/**/*.log
+output/
+*.out
+
+# --- Env and secrets ---
+.env
+*.local
+
+# --- Local notes ---
+notes/
+*.tmp
