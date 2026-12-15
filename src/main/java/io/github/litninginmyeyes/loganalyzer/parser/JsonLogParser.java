@@ -1,8 +1,9 @@
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
-import java.time.temporal.ChronoField;
+package io.github.litninginmyeyes.loganalyzer.parser;
+
+import io.github.litninginmyeyes.loganalyzer.core.LogEntry;
+import io.github.litninginmyeyes.loganalyzer.core.LogParseException;
+
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 public class JsonLogParser implements LogParser{
 
@@ -16,7 +17,7 @@ public class JsonLogParser implements LogParser{
     }
 
     @Override
-    public Optional<LogEntry> parse(String line) throws LogParseException{
+    public Optional<LogEntry> parse(String line) throws LogParseException {
         return Optional.empty();
     }
 }

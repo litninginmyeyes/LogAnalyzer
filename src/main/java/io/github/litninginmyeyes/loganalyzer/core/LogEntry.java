@@ -1,3 +1,5 @@
+package io.github.litninginmyeyes.loganalyzer.core;
+
 import java.time.LocalDateTime;
 
 public record LogEntry(LocalDateTime ts, Level level, String logger, String thread, String message){

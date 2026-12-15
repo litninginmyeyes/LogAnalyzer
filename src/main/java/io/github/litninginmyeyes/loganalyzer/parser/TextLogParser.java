@@ -1,3 +1,9 @@
+package io.github.litninginmyeyes.loganalyzer.parser;
+
+import io.github.litninginmyeyes.loganalyzer.core.Level;
+import io.github.litninginmyeyes.loganalyzer.core.LogEntry;
+import io.github.litninginmyeyes.loganalyzer.core.LogParseException;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
