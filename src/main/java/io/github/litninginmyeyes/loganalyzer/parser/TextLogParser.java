@@ -53,4 +53,9 @@ public class TextLogParser implements LogParser{
 
         return Optional.of( new LogEntry(ts, level.get(), logger, thread, message));
     }
+
+    @Override
+    public String name(){
+        return NAME;
+    }
 }
