@@ -36,6 +36,9 @@ public class TextLogParser implements LogParser{
 
     @Override
     public Optional<LogEntry> parse(String line) throws LogParseException{
+
+        if (line == null) { throw new LogParseException("Line is null"); }
+
         Matcher matcher = PATTERN.matcher(line);
 
         if (!matcher.matches()) { throw new LogParseException("Line does not match text log format"); }

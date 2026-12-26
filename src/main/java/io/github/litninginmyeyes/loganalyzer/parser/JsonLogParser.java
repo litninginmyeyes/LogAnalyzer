@@ -14,8 +14,6 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoField;
 import java.util.Optional;
 
-import static io.github.litninginmyeyes.loganalyzer.core.Level.fromRaw;
-
 public class JsonLogParser implements LogParser{
 
     public static final String NAME = "json";
@@ -57,7 +55,7 @@ public class JsonLogParser implements LogParser{
             }
         }
         else{
-            return Optional.empty();
+            throw new LogParseException("Missing level field");
         }
         LocalDateTime ts;
         if (root.hasNonNull("timestamp")){
