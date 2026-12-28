@@ -9,18 +9,19 @@ import java.util.function.Consumer;
 
 public class LogFileReader {
 
-    public record NumberedLine(long number, String text){}
+    public record NumberedLine(Path source, long number, String text){}
 
     public void read(Path path, Consumer<NumberedLine> sink) throws IOException {
 
         try(BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)){
             long numberLine = 0;
             String text;
+            Path source = path.normalize();
 
             while((text = reader.readLine()) != null){
                 numberLine++;
                 if(text.isBlank()) { continue; }
-                sink.accept(new NumberedLine(numberLine, text));
+                sink.accept(new NumberedLine(source, numberLine, text));
             }
         }
     }
