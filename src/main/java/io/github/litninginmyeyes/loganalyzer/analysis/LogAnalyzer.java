@@ -7,6 +7,7 @@ import io.github.litninginmyeyes.loganalyzer.core.LogParseException;
 import io.github.litninginmyeyes.loganalyzer.parser.LogParser;
 import io.github.litninginmyeyes.loganalyzer.parser.LogParserRegistry;
 
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -14,15 +15,16 @@ import static io.github.litninginmyeyes.loganalyzer.core.LogEntry.UNKNOWN_MESSAG
 
 public class LogAnalyzer {
 
-    private static final int MAX_STORED_NUMBERS = 100;
+    private static final int MAX_STORED_NUMBERS = 10;
+    private static final int MAX_FILES_TRACKED = 100;
 
     private final LinkedHashMap<Level, Long> byLevel = new LinkedHashMap<>();
     private final LinkedHashMap<String, Long> errorCounts = new LinkedHashMap<>();
     private final LinkedHashMap<LocalDateTime, Long> perHour = new LinkedHashMap<>();
     private long brokenLines = 0;
     private long unrecognizedLines = 0;
-    private final List<Long> brokenLinesNumbers = new ArrayList<>(MAX_STORED_NUMBERS);
-    private final List<Long> unrecognizedLinesNumbers = new ArrayList<>(MAX_STORED_NUMBERS);
+    private final Map<Path, List<Long>> brokenLinesNumbers = new HashMap<>();
+    private final Map<Path, List<Long>> unrecognizedLinesNumbers = new HashMap<>();
     private Optional<LogParser> fixedParser = Optional.empty();
     private final LogParserRegistry registry;
 
@@ -43,7 +45,7 @@ public class LogAnalyzer {
 
         if (parser.isEmpty()) {
             unrecognizedLines++;
-            remember(unrecognizedLinesNumbers, line.number());
+            remember(unrecognizedLinesNumbers, line.source(), line.number());
             return;
         }
 
@@ -51,14 +53,14 @@ public class LogAnalyzer {
             Optional<LogEntry> entry = parser.get().parse(line.text());
             if (entry.isEmpty()){
                 unrecognizedLines++;
-                remember(unrecognizedLinesNumbers, line.number());
+                remember(unrecognizedLinesNumbers, line.source(), line.number());
                 return;
             }
             accumulate(entry.get());
         }
         catch(LogParseException e){
             brokenLines++;
-            remember(brokenLinesNumbers, line.number());
+            remember(brokenLinesNumbers, line.source(), line.number());
         }
     }
 
@@ -74,10 +76,19 @@ public class LogAnalyzer {
     public LogReport toReport(){
         return new LogReport(
                 Map.copyOf(byLevel), Map.copyOf(errorCounts), Map.copyOf(perHour),
-                brokenLines, unrecognizedLines);
+                brokenLines, unrecognizedLines, unrecognizedLinesNumbers, brokenLinesNumbers);
     }
 
-    private void remember(List<Long> numbers, long number){
+    private void remember(Map<Path, List<Long>> map, Path path, long number){
+        List<Long> numbers = map.get(path);
+
+        if (numbers == null){
+            if (map.size() >= MAX_FILES_TRACKED) { return; }
+
+            numbers = new ArrayList<>(MAX_STORED_NUMBERS);
+            map.put(path, numbers);
+        }
+
         if (numbers.size() < MAX_STORED_NUMBERS) { numbers.add(number); }
     }
 }
